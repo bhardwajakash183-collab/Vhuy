@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffe6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: #fff0f5;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+    max-width: 90%;
+}
+
+h1 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 28px;
+    color: #d6006c;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff3366;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ccc;
+    color: #333;
+    position: relative;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #d6006c;
+    min-height: 30px;
+}
+
+.finalMessage {
+    font-size: 24px;
+    color: #ff3366;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine, NEENY?</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😅</button>
+    <div class="message" id="popupMsg"></div>
+    <div class="finalMessage" id="finalMsg"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const popupMsg = document.getElementById('popupMsg');
+const yesBtn = document.getElementById('yesBtn');
+const finalMsg = document.getElementById('finalMsg');
+
+let messages = ["Please banja 🥺", "Please please 💕", "I really want you 😘"];
+let msgIndex = 0;
+
+// Move "No" button randomly
+noBtn.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+// Show incremental "Please banja" messages when hovering Yes
+yesBtn.addEventListener('mouseenter', () => {
+    if (msgIndex < messages.length) {
+        popupMsg.innerText = messages[msgIndex];
+        msgIndex++;
+    }
+});
+
+// Show final love message on click
+yesBtn.addEventListener('click', () => {
+    popupMsg.innerText = "";
+    finalMsg.innerHTML = "🙈😌<br>I knew it!<br>I love you, baby 💖";
+});
+</script>
+
+</body>
+</html>
